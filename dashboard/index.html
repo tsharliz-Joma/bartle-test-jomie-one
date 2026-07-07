@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Survey dashboard</h1>
+    <p class="subtitle">Live results from the Bartle player type survey.</p>
+
+    <div id="setup-notice" class="setup-notice" style="display: none;">
+      Paste your Google Apps Script web app URL into the <code>SCRIPT_URL</code> constant near the top of js/script.js to start pulling live data.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="started-count">–</div>
+        <div class="stat-label">Started</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="completed-count">–</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="dropoff-count">–</div>
+        <div class="stat-label">Didn't finish</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Most common result</h2>
+      <div id="type-bars"></div>
+    </div>
+
+    <button class="refresh-btn" id="refresh-btn">Refresh</button>
+    <div class="status-text" id="status-text"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

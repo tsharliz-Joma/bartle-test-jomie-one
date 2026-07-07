@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What kind of player are you?</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="card">
+
+    <!-- Intro screen -->
+    <div id="intro-screen">
+      <div class="quadrant-dots">
+        <span class="dot killer"></span>
+        <span class="dot explorer"></span>
+        <span class="dot achiever"></span>
+        <span class="dot socialiser"></span>
+      </div>
+      <h1>What kind of player are you?</h1>
+      <p>I'm running a quick survey of 100 people for a uni project, looking at which player type shows up most often.</p>
+      <p>30 quick either or questions, takes about two minutes. Just pick whichever option sounds more like you, there's no need to overthink it.</p>
+      <button class="cta" id="start-btn">Take the survey</button>
+
+      <div class="types">
+        <span class="type-chip">Killer</span>
+        <span class="type-chip">Achiever</span>
+        <span class="type-chip">Explorer</span>
+        <span class="type-chip">Socialiser</span>
+      </div>
+
+      <p class="footnote">Thanks for helping out, your answers go straight into the results for the project.</p>
+    </div>
+
+    <!-- Question screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="q-counter" id="q-counter">Question 1 of 30</div>
+      <div class="q-text">Which sounds more like you?</div>
+      <div class="options" id="options-container"></div>
+    </div>
+
+    <!-- Results screen -->
+    <div id="results-screen" class="hidden">
+      <h1>Here's your result</h1>
+      <p id="top-type-line"></p>
+      <p id="type-description" style="font-size: 0.9rem;"></p>
+      <div class="result-bars" id="result-bars"></div>
+      <p class="top-type">Screenshot this or share your numbers, whichever's easier.</p>
+      <button class="cta" id="restart-btn">Take it again</button>
+    </div>
+
+  </div>
+
+  <p class="credit">
+    Based on the Bartle taxonomy of player types, Richard Bartle, 1996. Format inspired by the Bartle Test of Gamer Psychology, Erwin Andreasen and Brandon Downey, 1999 to 2000.
+  </p>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
