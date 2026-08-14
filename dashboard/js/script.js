@@ -23,22 +23,54 @@ function loadData() {
   document.getElementById("status-text").textContent = "Loading...";
 
   // JSONP style request, avoids cross origin issues with Apps Script
-  const callbackName = "bartleDashboardCallback";
-  window[callbackName] = function (data) {
-    renderData(data);
+  const callbackName = "bartleDashboardCallback" + Date.now();
+  let script;
+  let timeout;
+
+  function cleanup() {
+    if (timeout) {
+      clearTimeout(timeout);
+    }
+    if (script && script.parentNode) {
+      script.remove();
+    }
     delete window[callbackName];
-    script.remove();
+  }
+
+  window[callbackName] = function (data) {
+    cleanup();
+    renderData(data);
   };
 
-  const script = document.createElement("script");
-  script.src = SCRIPT_URL + "?callback=" + callbackName + "&t=" + Date.now();
+  script = document.createElement("script");
+  script.src =
+    SCRIPT_URL +
+    "?callback=" +
+    encodeURIComponent(callbackName) +
+    "&t=" +
+    Date.now();
   script.onerror = function () {
-    document.getElementById("status-text").textContent = "Couldn't load data, check the script URL.";
+    cleanup();
+    document.getElementById("status-text").textContent =
+      "Couldn't load data. The results script may be blocked or the URL may need redeploying.";
   };
+
+  timeout = setTimeout(function () {
+    cleanup();
+    document.getElementById("status-text").textContent =
+      "Couldn't load data. The results script did not respond in time.";
+  }, 10000);
+
   document.body.appendChild(script);
 }
 
 function renderData(data) {
+  if (!data || !data.typeCounts) {
+    document.getElementById("status-text").textContent =
+      "Couldn't load data. The results script returned an unexpected response.";
+    return;
+  }
+
   document.getElementById("started-count").textContent = data.started;
   document.getElementById("completed-count").textContent = data.completed;
   document.getElementById("dropoff-count").textContent = data.inProgress;
